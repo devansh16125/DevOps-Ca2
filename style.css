@@ -1,0 +1,527 @@
+/* ============================================
+   Student Feedback Form – Modern Premium CSS
+   ============================================ */
+
+/* Google Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* CSS Custom Properties */
+:root {
+    --primary: #6C63FF;
+    --primary-dark: #5A52D5;
+    --primary-light: #A5A0FF;
+    --accent: #FF6B9D;
+    --accent-dark: #E05586;
+    --bg-start: #0F0C29;
+    --bg-mid: #302B63;
+    --bg-end: #24243E;
+    --glass-bg: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-shadow: rgba(0, 0, 0, 0.25);
+    --text-primary: #F0EEF6;
+    --text-secondary: #B8B5C8;
+    --text-muted: #7E7A94;
+    --input-bg: rgba(255, 255, 255, 0.07);
+    --input-border: rgba(255, 255, 255, 0.12);
+    --input-focus-border: var(--primary);
+    --error: #FF4D6A;
+    --success: #00D68F;
+    --success-bg: rgba(0, 214, 143, 0.1);
+    --success-border: rgba(0, 214, 143, 0.25);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-med: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Body – animated gradient background */
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    position: relative;
+    overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating orbs for ambiance */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::before {
+    width: 500px;
+    height: 500px;
+    background: var(--primary);
+    top: -120px;
+    right: -80px;
+    animation: float1 8s ease-in-out infinite;
+}
+
+body::after {
+    width: 400px;
+    height: 400px;
+    background: var(--accent);
+    bottom: -100px;
+    left: -60px;
+    animation: float2 10s ease-in-out infinite;
+}
+
+@keyframes float1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(-40px, 30px) scale(1.08); }
+}
+
+@keyframes float2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(30px, -40px) scale(1.05); }
+}
+
+/* ---- Glassmorphism form card ---- */
+.form-container {
+    position: relative;
+    z-index: 1;
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow:
+        0 8px 32px var(--glass-shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    padding: 48px 44px;
+    width: 100%;
+    max-width: 580px;
+    animation: slideUp 0.7s var(--transition-med) both;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(36px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Decorative top-bar gradient */
+.form-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 32px;
+    right: 32px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary-light));
+    background-size: 200% 200%;
+    animation: barShimmer 4s ease infinite;
+}
+
+@keyframes barShimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+}
+
+/* Title */
+.form-container h1 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--text-primary), var(--primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+}
+
+.form-container .subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+}
+
+/* ---- Form groups ---- */
+.form-group {
+    margin-bottom: 22px;
+    animation: fadeInField 0.6s ease both;
+}
+
+.form-group:nth-child(1) { animation-delay: 0.08s; }
+.form-group:nth-child(2) { animation-delay: 0.14s; }
+.form-group:nth-child(3) { animation-delay: 0.20s; }
+.form-group:nth-child(4) { animation-delay: 0.26s; }
+.form-group:nth-child(5) { animation-delay: 0.32s; }
+.form-group:nth-child(6) { animation-delay: 0.38s; }
+
+@keyframes fadeInField {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-secondary);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+label span.required {
+    color: var(--accent);
+    margin-left: 3px;
+    font-weight: 700;
+}
+
+/* ---- Inputs, selects, textareas ---- */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--input-bg);
+    border: 1.5px solid var(--input-border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 400;
+    color: var(--text-primary);
+    outline: none;
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast);
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="tel"]::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+    font-weight: 300;
+}
+
+select {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%237E7A94' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 5.5l6.5 6 6.5-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+}
+
+select option {
+    background: #1a1a2e;
+    color: var(--text-primary);
+}
+
+/* Focus states */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow:
+        0 0 0 3px rgba(108, 99, 255, 0.2),
+        0 0 20px rgba(108, 99, 255, 0.08);
+    background: rgba(255, 255, 255, 0.09);
+}
+
+/* Error states */
+input.error,
+select.error,
+textarea.error {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgba(255, 77, 106, 0.15);
+    animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-6px); }
+    40%      { transform: translateX(6px); }
+    60%      { transform: translateX(-4px); }
+    80%      { transform: translateX(4px); }
+}
+
+.error-msg {
+    color: var(--error);
+    font-size: 11.5px;
+    font-weight: 500;
+    margin-top: 6px;
+    display: none;
+    padding-left: 2px;
+    animation: fadeInError 0.3s ease;
+}
+
+.error-msg.show {
+    display: block;
+}
+
+@keyframes fadeInError {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Gender radio group ---- */
+.gender-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.gender-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1.5px solid var(--input-border);
+    background: var(--input-bg);
+    transition:
+        border-color var(--transition-fast),
+        background var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.gender-option:hover {
+    border-color: var(--primary-light);
+    background: rgba(108, 99, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+.gender-option input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.gender-option:has(input:checked) {
+    border-color: var(--primary);
+    background: rgba(108, 99, 255, 0.15);
+    color: var(--text-primary);
+}
+
+/* Textarea */
+textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+}
+
+/* ---- Divider ---- */
+.divider {
+    border: none;
+    border-top: 1px solid var(--glass-border);
+    margin: 28px 0;
+}
+
+/* ---- Buttons ---- */
+.btn-group {
+    display: flex;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+button[type="submit"],
+button[type="reset"] {
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Submit button – gradient with glow */
+button[type="submit"] {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(108, 99, 255, 0.35);
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(108, 99, 255, 0.5);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(108, 99, 255, 0.3);
+}
+
+/* Ripple shimmer on submit */
+button[type="submit"]::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        120deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.12) 50%,
+        transparent 70%
+    );
+    transform: rotate(25deg);
+    animation: btnShimmer 3s ease-in-out infinite;
+}
+
+@keyframes btnShimmer {
+    0%   { left: -60%; }
+    100% { left: 160%; }
+}
+
+/* Reset button – ghost style */
+button[type="reset"] {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+    border: 1.5px solid var(--glass-border);
+}
+
+button[type="reset"]:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+button[type="reset"]:active {
+    transform: translateY(0);
+}
+
+/* ---- Success banner ---- */
+.success-banner {
+    display: none;
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
+    color: var(--success);
+    padding: 16px 24px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 24px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    backdrop-filter: blur(8px);
+    animation: bannerPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.success-banner.show {
+    display: block;
+}
+
+@keyframes bannerPop {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+    .form-container {
+        padding: 32px 22px;
+        border-radius: var(--radius-md);
+    }
+
+    .form-container h1 {
+        font-size: 22px;
+    }
+
+    .btn-group {
+        flex-direction: column;
+    }
+
+    .gender-group {
+        gap: 8px;
+    }
+
+    .gender-option {
+        padding: 6px 14px;
+        font-size: 13px;
+    }
+
+    body::before,
+    body::after {
+        display: none;
+    }
+}
+
+/* ---- Scrollbar styling ---- */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Student Feedback Registration Form</title>
+
+    <!-- External CSS (Sub Task 2) -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Internal CSS (Sub Task 2) -->
+    <style>
+        /* Internal CSS – extra decorative tweaks */
+        .form-container h1::before {
+            content: "🎓 ";
+        }
+
+        select option[value=""] {
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container" id="feedbackFormContainer">
+
+    <h1>Student Feedback</h1>
+    <p class="subtitle">Registration Form — Please fill all required fields</p>
+
+    <!-- Success banner -->
+    <div class="success-banner" id="successBanner">
+        ✅ Feedback submitted successfully! Thank you.
+    </div>
+
+    <form id="feedbackForm" novalidate>
+
+        <!-- Student Name -->
+        <div class="form-group">
+            <label for="studentName">Student Name <span class="required">*</span></label>
+            <input type="text" id="studentName" name="studentName"
+                   placeholder="Enter your full name" />
+            <span class="error-msg" id="nameError">Student name cannot be empty.</span>
+        </div>
+
+        <!-- Email ID -->
+        <div class="form-group">
+            <label for="email">Email ID <span class="required">*</span></label>
+            <input type="email" id="email" name="email"
+                   placeholder="example@domain.com" />
+            <span class="error-msg" id="emailError">Please enter a valid email address.</span>
+        </div>
+
+        <!-- Mobile Number -->
+        <div class="form-group">
+            <label for="mobile">Mobile Number <span class="required">*</span></label>
+            <input type="tel" id="mobile" name="mobile"
+                   placeholder="10-digit mobile number" maxlength="10" />
+            <span class="error-msg" id="mobileError">Mobile number must contain exactly 10 digits.</span>
+        </div>
+
+        <!-- Department -->
+        <div class="form-group">
+            <label for="department">Department <span class="required">*</span></label>
+            <select id="department" name="department">
+                <option value="">-- Select Department --</option>
+                <option value="CS">Computer Science</option>
+                <option value="IT">Information Technology</option>
+                <option value="EC">Electronics & Communication</option>
+                <option value="ME">Mechanical Engineering</option>
+                <option value="CE">Civil Engineering</option>
+            </select>
+            <span class="error-msg" id="departmentError">Please select your department.</span>
+        </div>
+
+        <!-- Gender -->
+        <div class="form-group">
+            <label>Gender <span class="required">*</span></label>
+            <div class="gender-group" id="genderGroup">
+                <label class="gender-option">
+                    <input type="radio" name="gender" value="Male" /> Male
+                </label>
+                <label class="gender-option">
+                    <input type="radio" name="gender" value="Female" /> Female
+                </label>
+                <label class="gender-option">
+                    <input type="radio" name="gender" value="Other" /> Other
+                </label>
+            </div>
+            <span class="error-msg" id="genderError">Please select your gender.</span>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Feedback Comments -->
+        <div class="form-group">
+            <label for="feedback">Feedback Comments <span class="required">*</span></label>
+            <textarea id="feedback" name="feedback"
+                      placeholder="Write your feedback here (minimum 10 words)..."></textarea>
+            <span class="error-msg" id="feedbackError">Feedback must not be blank and contain at least 10 words.</span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="btn-group">
+            <button type="submit" id="submitBtn">Submit</button>
+            <button type="reset"  id="resetBtn">Reset</button>
+        </div>
+
+    </form>
+</div>
+
+<!-- JavaScript Validation (Sub Task 3) -->
+<script>
+    const form       = document.getElementById('feedbackForm');
+    const successBanner = document.getElementById('successBanner');
+
+    /* ---------- Helpers ---------- */
+    function showError(fieldId, errorId) {
+        document.getElementById(fieldId).classList.add('error');
+        document.getElementById(errorId).classList.add('show');
+    }
+
+    function clearError(fieldId, errorId) {
+        document.getElementById(fieldId).classList.remove('error');
+        document.getElementById(errorId).classList.remove('show');
+    }
+
+    function clearAllErrors() {
+        const fields  = ['studentName', 'email', 'mobile', 'department', 'feedback'];
+        const errors  = ['nameError', 'emailError', 'mobileError', 'departmentError', 'feedbackError'];
+        fields.forEach((f, i) => clearError(f, errors[i]));
+        document.getElementById('genderError').classList.remove('show');
+    }
+
+    /* ---------- Validation logic ---------- */
+    function validateForm() {
+        let valid = true;
+        clearAllErrors();
+        successBanner.classList.remove('show');
+
+        // 1. Student Name – must not be empty
+        const name = document.getElementById('studentName').value.trim();
+        if (name === '') {
+            showError('studentName', 'nameError');
+            valid = false;
+        }
+
+        // 2. Email – must match proper email pattern
+        const email = document.getElementById('email').value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showError('email', 'emailError');
+            valid = false;
+        }
+
+        // 3. Mobile – exactly 10 digits
+        const mobile = document.getElementById('mobile').value.trim();
+        const mobileRegex = /^\d{10}$/;
+        if (!mobileRegex.test(mobile)) {
+            showError('mobile', 'mobileError');
+            valid = false;
+        }
+
+        // 4. Department – must be selected
+        const dept = document.getElementById('department').value;
+        if (dept === '') {
+            showError('department', 'departmentError');
+            valid = false;
+        }
+
+        // 5. Gender – at least one radio button must be selected
+        const genderSelected = document.querySelector('input[name="gender"]:checked');
+        if (!genderSelected) {
+            document.getElementById('genderError').classList.add('show');
+            valid = false;
+        }
+
+        // 6. Feedback – not blank, minimum 10 words
+        const feedback = document.getElementById('feedback').value.trim();
+        const wordCount = feedback === '' ? 0 : feedback.split(/\s+/).length;
+        if (feedback === '' || wordCount < 10) {
+            showError('feedback', 'feedbackError');
+            valid = false;
+        }
+
+        return valid;
+    }
+
+    /* ---------- Submit handler ---------- */
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (validateForm()) {
+            successBanner.classList.add('show');
+            form.reset();
+            clearAllErrors();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    });
+
+    /* ---------- Reset handler ---------- */
+    document.getElementById('resetBtn').addEventListener('click', function () {
+        clearAllErrors();
+        successBanner.classList.remove('show');
+    });
+</script>
+
+</body>
+</html>
